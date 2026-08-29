@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Directivo | Andamio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141F26;
+    --petroleo:#26343E;
+    --petroleo-suave:#35505E;
+    --pergamino:#F4EFE6;
+    --naranja:#F18636;
+    --lima:#A9CF44;
+    --bronce:#B9862F;
+    --rojo:#C0503B;
+    --texto-claro:#F4EFE6;
+    --texto-tenue:#9FB1BB;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--texto-claro);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  h1,h2,h3{font-family:'Fraunces',serif;}
+
+  header.membrete{
+    background:var(--petroleo);
+    border-bottom:1px solid rgba(244,239,230,0.08);
+    padding:22px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .membrete-left{display:flex;align-items:center;gap:16px;}
+  .seal{
+    width:46px;height:46px;
+    border-radius:50%;
+    border:2px solid var(--bronce);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;font-size:16px;
+    color:var(--bronce);
+  }
+  .membrete-title .kicker{
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--bronce);font-weight:600;
+  }
+  .membrete-title h1{font-size:20px;margin:2px 0 0;font-weight:600;}
+  .membrete-right{text-align:right;font-size:13px;color:var(--texto-tenue);}
+  .membrete-right strong{color:var(--texto-claro);display:block;font-size:14px;}
+
+  main{max-width:1180px;margin:0 auto;padding:36px 40px 80px;}
+
+  .kpi-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:1px;
+    background:rgba(244,239,230,0.08);
+    border:1px solid rgba(244,239,230,0.08);
+    border-radius:4px;
+    overflow:hidden;
+    margin-bottom:48px;
+  }
+  .kpi{background:var(--petroleo);padding:22px 24px;}
+  .kpi .num{font-size:32px;font-weight:600;line-height:1;}
+  .kpi .num small{font-size:16px;color:var(--texto-tenue);font-weight:500;}
+  .kpi .label{font-size:12px;color:var(--texto-tenue);margin-top:8px;}
+  .kpi .delta{font-size:11px;margin-top:6px;font-weight:600;}
+  .kpi .delta.up{color:var(--lima);}
+  .kpi .delta.down{color:var(--rojo);}
+
+  section{margin-bottom:52px;}
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:20px;border-bottom:1px solid rgba(244,239,230,0.12);
+    padding-bottom:12px;
+  }
+  .section-head h2{font-size:19px;font-weight:600;margin:0;}
+  .eyebrow{
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--bronce);
+    display:block;margin-bottom:4px;font-weight:600;
+  }
+  .section-sub{font-size:13px;color:var(--texto-tenue);}
+
+  .charts-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:20px;
+  }
+  @media (max-width:900px){.charts-grid{grid-template-columns:1fr;}}
+  .chart-card{
+    background:var(--petroleo);
+    border:1px solid rgba(244,239,230,0.08);
+    border-radius:4px;
+    padding:22px 24px;
+  }
+  .chart-card h3{font-size:14px;font-weight:600;margin-bottom:2px;}
+  .chart-card .chart-sub{font-size:12px;color:var(--texto-tenue);margin-bottom:18px;}
+  .legend{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;}
+  .legend span{font-size:11px;color:var(--texto-tenue);display:flex;align-items:center;gap:6px;}
+  .legend .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+
+  .avisos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:14px;
+  }
+  .aviso-card{
+    background:var(--petroleo);
+    border:1px solid rgba(244,239,230,0.08);
+    border-left:3px solid var(--naranja);
+    border-radius:4px;
+    padding:16px 18px;
+  }
+  .aviso-card.urgente{border-left-color:var(--rojo);}
+  .aviso-card.info{border-left-color:var(--lima);}
+  .aviso-tag{
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:600;
+    color:var(--naranja);
+  }
+  .aviso-card.urgente .aviso-tag{color:var(--rojo);}
+  .aviso-card.info .aviso-tag{color:var(--lima);}
+  .aviso-card h4{font-size:14px;margin:6px 0 4px;font-weight:600;font-family:'Inter',sans-serif;}
+  .aviso-card p{font-size:12.5px;color:var(--texto-tenue);margin:0;line-height:1.5;}
+  .aviso-meta{font-size:11px;color:var(--texto-tenue);margin-top:10px;}
+
+  .agenda{
+    background:var(--petroleo);
+    border:1px solid rgba(244,239,230,0.08);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .agenda-row{
+    display:grid;
+    grid-template-columns:70px 1fr 130px;
+    align-items:center;
+    gap:16px;
+    padding:14px 20px;
+    border-bottom:1px solid rgba(244,239,230,0.06);
+  }
+  .agenda-row:last-child{border-bottom:none;}
+  .agenda-date{
+    text-align:center;background:rgba(244,239,230,0.06);border-radius:4px;padding:6px 0;
+  }
+  .agenda-date .day{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;line-height:1;}
+  .agenda-date .mon{font-size:10px;text-transform:uppercase;color:var(--texto-tenue);letter-spacing:1px;}
+  .agenda-title{font-size:13.5px;}
+  .agenda-title .sub{display:block;font-size:11.5px;color:var(--texto-tenue);margin-top:2px;}
+  .agenda-tag{
+    justify-self:end;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;
+    background:rgba(244,239,230,0.08);color:var(--texto-tenue);
+  }
+  .agenda-tag.reunion{background:rgba(241,134,54,0.15);color:var(--naranja);}
+  .agenda-tag.academico{background:rgba(169,207,68,0.15);color:var(--lima);}
+  .agenda-tag.admin{background:rgba(159,177,187,0.15);color:var(--texto-tenue);}
+
+  .soon-row{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;
+  }
+  .soon-card{
+    border:1px dashed rgba(244,239,230,0.2);border-radius:4px;padding:20px 16px;
+    color:var(--texto-tenue);font-size:13px;display:flex;align-items:center;gap:10px;
+  }
+  .soon-card .dot{width:6px;height:6px;border-radius:50%;background:var(--texto-tenue);}
+
+  .demo-badge{
+    position:fixed;bottom:20px;right:20px;
+    background:var(--bronce);color:#1A1006;font-weight:600;font-size:11px;
+    padding:8px 14px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;
+    box-shadow:0 4px 16px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<header class="membrete">
+  <div class="membrete-left">
+    <div class="seal">An</div>
+    <div class="membrete-title">
+      <span class="kicker">Andamio · Panel Directivo</span>
+      <h1>Vista General</h1>
+    </div>
+  </div>
+  <div class="membrete-right">
+    <strong>Dirección General</strong>
+    <span id="today-date"></span>
+  </div>
+</header>
+
+<main>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="num mono">842</div>
+      <div class="label">Alumnos matriculados</div>
+      <div class="delta up">▲ 3.2% vs. ciclo anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="num mono">94<small>%</small></div>
+      <div class="label">Asistencia promedio</div>
+      <div class="delta up">▲ 1.1 pts vs. mes anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="num mono">78<small>%</small></div>
+      <div class="label">Planificación curricular al día</div>
+      <div class="delta down">▼ 4 pts vs. objetivo</div>
+    </div>
+    <div class="kpi">
+      <div class="num mono">4.6<small>/5</small></div>
+      <div class="label">Satisfacción de familias</div>
+      <div class="delta up">▲ 0.2 vs. trimestre anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="num mono">96<small>%</small></div>
+      <div class="label">Onboarding de staff completo</div>
+      <div class="delta up">▲ 12 pts vs. mes anterior</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div><span class="eyebrow">Indicadores</span><h2>Panorama del ciclo</h2></div>
+      <div class="section-sub">Últimos 6 meses</div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Asistencia mensual</h3>
+        <div class="chart-sub">Promedio general del colegio, últimos 6 meses</div>
+        <svg viewBox="0 0 560 200" width="100%" height="200">
+          <line x1="0" y1="50" x2="560" y2="50" stroke="rgba(244,239,230,0.08)"/>
+          <line x1="0" y1="100" x2="560" y2="100" stroke="rgba(244,239,230,0.08)"/>
+          <line x1="0" y1="150" x2="560" y2="150" stroke="rgba(244,239,230,0.08)"/>
+          <polyline points="20,90 110,70 200,110 290,55 380,65 470,40 540,45"
+                    fill="none" stroke="#A9CF44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#A9CF44">
+            <circle cx="20" cy="90"/><circle cx="110" cy="70"/><circle cx="200" cy="110"/>
+            <circle cx="290" cy="55"/><circle cx="380" cy="65"/><circle cx="470" cy="40"/><circle cx="540" cy="45"/>
+          </g>
+          <g fill="rgba(244,239,230,0.06)" stroke="none">
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#9FB1BB">
+            <text x="10" y="185">ABR</text><text x="100" y="185">MAY</text><text x="190" y="185">JUN</text>
+            <text x="280" y="185">JUL</text><text x="370" y="185">AGO</text><text x="460" y="185" >SEP</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Matrícula por nivel</h3>
+        <div class="chart-sub">Distribución actual</div>
+        <svg viewBox="0 0 200 200" width="100%" height="200" style="max-width:200px;display:block;margin:0 auto;">
+          <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(244,239,230,0.08)" stroke-width="26"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#F18636" stroke-width="26"
+                  stroke-dasharray="264 440" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#A9CF44" stroke-width="26"
+                  stroke-dasharray="176 440" stroke-dashoffset="-264" transform="rotate(-90 100 100)"/>
+          <text x="100" y="95" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#F4EFE6" font-weight="600">842</text>
+          <text x="100" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#9FB1BB">alumnos</text>
+        </svg>
+        <div class="legend">
+          <span><i class="dot" style="background:#F18636;"></i>Primaria — 60%</span>
+          <span><i class="dot" style="background:#A9CF44;"></i>Secundaria — 40%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><span class="eyebrow">Coordinación</span><h2>Avance de planificación por área</h2></div>
+      <div class="section-sub">% de unidades cargadas sobre lo esperado a la fecha</div>
+    </div>
+    <div class="chart-card">
+      <svg viewBox="0 0 720 160" width="100%" height="160">
+        <g font-family="Inter, sans-serif" font-size="11" fill="#F4EFE6">
+          <text x="0" y="14">Lengua / Language Arts</text>
+          <rect x="0" y="20" width="720" height="10" rx="5" fill="rgba(244,239,230,0.08)"/>
+          <rect x="0" y="20" width="612" height="10" rx="5" fill="#A9CF44"/>
+          <text x="700" y="29" text-anchor="end" font-family="IBM Plex Mono, monospace" fill="#9FB1BB">85%</text>
+
+          <text x="0" y="54">Matemática</text>
+          <rect x="0" y="60" width="720" height="10" rx="5" fill="rgba(244,239,230,0.08)"/>
+          <rect x="0" y="60" width="504" height="10" rx="5" fill="#A9CF44"/>
+          <text x="700" y="69" text-anchor="end" font-family="IBM Plex Mono, monospace" fill="#9FB1BB">70%</text>
+
+          <text x="0" y="94">Ciencias Sociales / Social Studies</text>
+          <rect x="0" y="100" width="720" height="10" rx="5" fill="rgba(244,239,230,0.08)"/>
+          <rect x="0" y="100" width="367" height="10" rx="5" fill="#F18636"/>
+          <text x="700" y="109" text-anchor="end" font-family="IBM Plex Mono, monospace" fill="#9FB1BB">51%</text>
+
+          <text x="0" y="134">Ciencias Naturales</text>
+          <rect x="0" y="140" width="720" height="10" rx="5" fill="rgba(244,239,230,0.08)"/>
+          <rect x="0" y="140" width="641" height="10" rx="5" fill="#A9CF44"/>
+          <text x="700" y="149" text-anchor="end" font-family="IBM Plex Mono, monospace" fill="#9FB1BB">89%</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><span class="eyebrow">Comunicación</span><h2>Avisos y comunicados</h2></div>
+    </div>
+    <div class="avisos-grid">
+      <div class="aviso-card urgente">
+        <span class="aviso-tag">Urgente</span>
+        <h4>Entrega de planificación anual</h4>
+        <p>Quedan 3 días para que los coordinadores carguen la planificación anual pendiente de 2 áreas.</p>
+        <div class="aviso-meta">Vence el 20/02</div>
+      </div>
+      <div class="aviso-card">
+        <span class="aviso-tag">Institucional</span>
+        <h4>Reunión general de familias</h4>
+        <p>Se confirmó la reunión general de familias para el inicio de ciclo lectivo, con transmisión híbrida.</p>
+        <div class="aviso-meta">27/02 · 19:00</div>
+      </div>
+      <div class="aviso-card info">
+        <span class="aviso-tag">Novedad</span>
+        <h4>Onboarding de nuevo staff</h4>
+        <p>Ingresaron 4 docentes nuevos este mes — su avance de onboarding ya está disponible en el panel.</p>
+        <div class="aviso-meta">Hace 2 días</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><span class="eyebrow">Planificación</span><h2>Agenda</h2></div>
+      <div class="section-sub">Próximos eventos</div>
+    </div>
+    <div class="agenda">
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day mono">18</div><div class="mon">FEB</div></div>
+        <div class="agenda-title">Reunión de departamento<span class="sub">Coordinadores de nivel — sala de reuniones</span></div>
+        <div class="agenda-tag reunion">Reunión</div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day mono">20</div><div class="mon">FEB</div></div>
+        <div class="agenda-title">Entrega de planificación anual<span class="sub">Todas las áreas</span></div>
+        <div class="agenda-tag admin">Administrativo</div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day mono">24</div><div class="mon">FEB</div></div>
+        <div class="agenda-title">Inicio de clases — Nivel Secundario<span class="sub">1er año</span></div>
+        <div class="agenda-tag academico">Académico</div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day mono">27</div><div class="mon">FEB</div></div>
+        <div class="agenda-title">Reunión general de familias<span class="sub">19:00 hs — modalidad híbrida</span></div>
+        <div class="agenda-tag reunion">Reunión</div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day mono">06</div><div class="mon">MAR</div></div>
+        <div class="agenda-title">Primer corte de planificación por unidad<span class="sub">Revisión de coordinación</span></div>
+        <div class="agenda-tag academico">Académico</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><span class="eyebrow">Próximamente</span><h2>Otros módulos</h2></div>
+    </div>
+    <div class="soon-row">
+      <div class="soon-card"><span class="dot"></span>Asistencia y licencias</div>
+      <div class="soon-card"><span class="dot"></span>Indicadores académicos</div>
+      <div class="soon-card"><span class="dot"></span>Facturación y cuotas</div>
+      <div class="soon-card"><span class="dot"></span>Legajos digitales</div>
+    </div>
+  </section>
+</main>
+
+<div class="demo-badge">Vista de demostración</div>
+
+<script>
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' });
+</script>
+</body>
+</html>
